@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.cap-appdata/
+.DS_Store
+*.log
+
+# Android Gradle & local SDK build outputs (keep FolioShelf.apk at root for easy phone download)
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/.idea/
+android/*.iml

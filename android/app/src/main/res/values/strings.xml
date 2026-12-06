@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FolioShelf</string>
+    <string name="title_activity_main">FolioShelf</string>
+    <string name="package_name">com.folioshelf.library</string>
+    <string name="custom_url_scheme">com.folioshelf.library</string>
+</resources>
