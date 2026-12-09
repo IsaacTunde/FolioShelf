@@ -51,6 +51,7 @@ import { BookEditModal } from './components/bookshelf/BookEditModal';
 import { ImportModal } from './components/bookshelf/ImportModal';
 import { ProfileModal } from './components/bookshelf/ProfileModal';
 import { WelcomeBanner } from './components/bookshelf/WelcomeBanner';
+import { FolioShelfLogo } from './components/FolioShelfLogo';
 import { ReaderView } from './components/readers/ReaderView';
 import {
   loadUserProfile,
@@ -464,21 +465,16 @@ export default function App() {
       }}
     >
       {/* Top Library Header */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-[#1c120d]/92 border-b border-amber-200/12 shadow-lg">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-[#0e0b0a]/95 border-b border-amber-200/12 shadow-lg">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
           {/* Brand */}
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-600 to-amber-900 border border-amber-300/30 flex items-center justify-center shadow-md shrink-0">
-              <Library className="w-5 h-5 text-amber-100" />
-            </div>
+            <FolioShelfLogo className="w-10 h-10 shrink-0 drop-shadow-md" />
             <div className="min-w-0">
-              <h1
-                className="text-xl sm:text-2xl font-bold tracking-tight text-amber-100 leading-none"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                FolioShelf
+              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-amber-50 leading-none">
+                Folio<span className="text-amber-400">Shelf</span>
               </h1>
-              <p className="text-[11px] text-amber-200/60 mt-0.5 truncate">
+              <p className="text-[11px] text-amber-200/60 mt-1 truncate">
                 {counts.total} {counts.total === 1 ? 'volume' : 'volumes'} · {counts.pdfCount} PDF
                 {' · '}
                 {counts.docCount} Docs

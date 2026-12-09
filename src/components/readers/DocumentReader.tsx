@@ -54,7 +54,6 @@ export const DocumentReader: React.FC<DocumentReaderProps> = ({
 
   const [theme, setTheme] = useState<ReaderTheme>('sepia');
   const [fontSize, setFontSize] = useState<number>(17);
-  const [serif, setSerif] = useState<boolean>(true);
   const [scrollPct, setScrollPct] = useState<number>(Math.round(book.progress?.percent ?? 0));
   const [bookmarksOpen, setBookmarksOpen] = useState(false);
 
@@ -245,13 +244,9 @@ export const DocumentReader: React.FC<DocumentReaderProps> = ({
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
-              <button
-                type="button"
-                onClick={() => setSerif((v) => !v)}
-                className="px-2 py-1 rounded-lg hover:bg-black/10 text-xs font-semibold"
-              >
-                {serif ? 'Aa' : 'Sans'}
-              </button>
+              <span className="px-1.5 text-[11px] font-medium tabular-nums opacity-80">
+                {fontSize}px
+              </span>
               <button
                 type="button"
                 onClick={() => setFontSize((s) => Math.min(28, s + 2))}
@@ -359,7 +354,7 @@ export const DocumentReader: React.FC<DocumentReaderProps> = ({
             className="reader-prose max-w-2xl mx-auto pb-20"
             style={{
               fontSize: `${fontSize}px`,
-              fontFamily: serif ? 'var(--font-serif)' : 'var(--font-sans)',
+              fontFamily: 'var(--font-sans)',
             }}
             dangerouslySetInnerHTML={{ __html: renderedHtml }}
           />
@@ -370,7 +365,7 @@ export const DocumentReader: React.FC<DocumentReaderProps> = ({
             className="reader-prose max-w-2xl mx-auto pb-20"
             style={{
               fontSize: `${fontSize}px`,
-              fontFamily: serif ? 'var(--font-serif)' : 'var(--font-sans)',
+              fontFamily: 'var(--font-sans)',
             }}
           >
             {plainParagraphs.map((para, idx) => (

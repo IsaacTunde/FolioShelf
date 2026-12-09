@@ -50,8 +50,7 @@ export const EpubReader: React.FC<EpubReaderProps> = ({
   const [error, setError] = useState<string | null>(null);
 
   const [theme, setTheme] = useState<ReaderTheme>('sepia');
-  const [fontSize, setFontSize] = useState<number>(18);
-  const [serif, setSerif] = useState<boolean>(true);
+  const [fontSize, setFontSize] = useState<number>(17);
   const [tocOpen, setTocOpen] = useState(false);
   const [bookmarksOpen, setBookmarksOpen] = useState(false);
 
@@ -232,14 +231,9 @@ export const EpubReader: React.FC<EpubReaderProps> = ({
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
-          <button
-            type="button"
-            onClick={() => setSerif((v) => !v)}
-            title="Toggle Serif / Sans font"
-            className="px-2 py-1 rounded-lg hover:bg-black/10 text-xs font-semibold"
-          >
-            {serif ? 'Aa' : 'Sans'}
-          </button>
+          <span className="px-1.5 text-[11px] font-medium tabular-nums opacity-80">
+            {fontSize}px
+          </span>
           <button
             type="button"
             onClick={() => setFontSize((s) => Math.min(28, s + 2))}
@@ -315,7 +309,7 @@ export const EpubReader: React.FC<EpubReaderProps> = ({
             className="reader-prose max-w-2xl mx-auto pb-16"
             style={{
               fontSize: `${fontSize}px`,
-              fontFamily: serif ? 'var(--font-serif)' : 'var(--font-sans)',
+              fontFamily: 'var(--font-sans)',
             }}
             dangerouslySetInnerHTML={{ __html: currentChapter.html }}
           />

@@ -19,8 +19,8 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
-        // Match dark walnut theme for status & navigation bars with crisp light icons
-        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#1c120d"));
+        // Match sleek dark obsidian theme for status & navigation bars with crisp light icons
+        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#0e0b0a"));
         WindowInsetsControllerCompat controller =
             WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         if (controller != null) {

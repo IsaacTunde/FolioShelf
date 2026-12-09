@@ -2,96 +2,101 @@
 
 @layer base {
   :root {
-    --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
-    --font-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
-    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   }
 
   html,
   body {
-    font-family: var(--font-sans);
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
   }
 }
 
 /* =========================================================
-   WOODEN LIBRARY BOOKSHELF THEMES & TEXTURES
+   WOODEN LIBRARY BOOKSHELF THEMES & DEEP DARK SHELF BAY
    ========================================================= */
 
 .wood-walnut {
-  --case-bg: #18100b;
-  --case-inner: #22160f;
-  --case-side: #3a2417;
-  --plank-top: #6d472e;
-  --plank-mid: #563520;
+  --case-bg: #0c0a09;
+  --case-inner: #0b0908;
+  --case-side: #2b1a11;
+  --plank-top: #724a30;
+  --plank-mid: #5a3822;
   --plank-front: #432717;
-  --plank-lip: #2b180d;
-  --plank-highlight: rgba(255, 220, 175, 0.22);
-  --brass: #d6b269;
+  --plank-lip: #26150c;
+  --plank-highlight: rgba(255, 224, 180, 0.25);
+  --brass: #deb86c;
 }
 
 .wood-oak {
-  --case-bg: #251a11;
-  --case-inner: #332418;
-  --case-side: #6b4b2c;
+  --case-bg: #100d0b;
+  --case-inner: #0e0b09;
+  --case-side: #4f3720;
   --plank-top: #a77b4d;
   --plank-mid: #8e643a;
   --plank-front: #734f2c;
-  --plank-lip: #4d331a;
+  --plank-lip: #462e17;
   --plank-highlight: rgba(255, 238, 200, 0.34);
-  --brass: #e2c27a;
+  --brass: #e5c67d;
 }
 
 .wood-mahogany {
-  --case-bg: #170a09;
-  --case-inner: #24100e;
-  --case-side: #471c18;
-  --plank-top: #742c24;
-  --plank-mid: #5b201a;
+  --case-bg: #0d0707;
+  --case-inner: #0b0606;
+  --case-side: #3a1714;
+  --plank-top: #772e26;
+  --plank-mid: #5e221b;
   --plank-front: #461712;
-  --plank-lip: #2c0d0a;
-  --plank-highlight: rgba(255, 195, 165, 0.2);
-  --brass: #deb971;
+  --plank-lip: #260b08;
+  --plank-highlight: rgba(255, 195, 165, 0.22);
+  --brass: #e0bb73;
 }
 
 .wood-ebony {
-  --case-bg: #0f0e0e;
-  --case-inner: #191817;
-  --case-side: #2b2927;
+  --case-bg: #080808;
+  --case-inner: #070707;
+  --case-side: #232120;
   --plank-top: #3e3a36;
   --plank-mid: #312d2a;
   --plank-front: #24211f;
-  --plank-lip: #141211;
-  --plank-highlight: rgba(255, 240, 215, 0.14);
-  --brass: #d4b06a;
+  --plank-lip: #12100f;
+  --plank-highlight: rgba(255, 240, 215, 0.16);
+  --brass: #d9b56e;
 }
 
 .bookcase-backdrop {
   background-color: var(--case-bg);
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 204, 130, 0.06), transparent 65%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.012) 0px,
-      rgba(255, 255, 255, 0.012) 2px,
-      transparent 2px,
-      transparent 28px
-    );
+    radial-gradient(ellipse at 50% 0%, rgba(255, 198, 120, 0.045), transparent 62%);
 }
 
+/* Deep dark recessed background inside the bookshelf bays so wooden planks & covers pop */
 .shelf-bay {
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.42) 0%,
-    var(--case-inner) 14%,
-    var(--case-inner) 84%,
-    rgba(0, 0, 0, 0.25) 100%
-  );
+  background-color: #090808;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 215, 155, 0.055), transparent 65%),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      var(--case-inner) 18%,
+      var(--case-inner) 84%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
   box-shadow:
-    inset 12px 0 22px -12px rgba(0, 0, 0, 0.72),
-    inset -12px 0 22px -12px rgba(0, 0, 0, 0.72),
-    inset 0 12px 24px -10px rgba(0, 0, 0, 0.65);
+    inset 14px 0 28px -10px rgba(0, 0, 0, 0.9),
+    inset -14px 0 28px -10px rgba(0, 0, 0, 0.9),
+    inset 0 16px 28px -10px rgba(0, 0, 0, 0.85);
 }
 
 /* Realistic 3D Wooden Shelf Plank */
@@ -108,9 +113,9 @@
   );
   border-top: 1px solid var(--plank-highlight);
   box-shadow:
-    0 12px 20px -4px rgba(0, 0, 0, 0.78),
-    0 4px 8px rgba(0, 0, 0, 0.55),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.45);
+    0 12px 22px -4px rgba(0, 0, 0, 0.88),
+    0 4px 10px rgba(0, 0, 0, 0.68),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.5);
 }
 
 .wood-plank::before {
@@ -134,16 +139,16 @@
   transform-origin: bottom center;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
   box-shadow:
-    -3px 4px 10px rgba(0, 0, 0, 0.65),
-    4px 8px 14px rgba(0, 0, 0, 0.55),
+    -3px 4px 12px rgba(0, 0, 0, 0.78),
+    4px 8px 16px rgba(0, 0, 0, 0.68),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .book-3d:hover {
   transform: translateY(-6px) scale(1.02);
   box-shadow:
-    -4px 10px 18px rgba(0, 0, 0, 0.72),
-    6px 14px 22px rgba(0, 0, 0, 0.6),
+    -4px 10px 20px rgba(0, 0, 0, 0.85),
+    6px 14px 24px rgba(0, 0, 0, 0.72),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -182,7 +187,7 @@
     inset 5px 0 8px rgba(255, 255, 255, 0.14),
     inset -6px 0 10px rgba(0, 0, 0, 0.42),
     inset 0 2px 3px rgba(255, 255, 255, 0.18),
-    3px 4px 10px rgba(0, 0, 0, 0.62);
+    3px 4px 12px rgba(0, 0, 0, 0.78);
 }
 
 .book-spine-3d:hover {
@@ -191,7 +196,7 @@
   box-shadow:
     inset 5px 0 8px rgba(255, 255, 255, 0.22),
     inset -6px 0 10px rgba(0, 0, 0, 0.45),
-    0 12px 22px rgba(0, 0, 0, 0.78);
+    0 12px 24px rgba(0, 0, 0, 0.85);
 }
 
 .spine-vertical-text {
@@ -208,32 +213,33 @@
   background-position: 0 0, 3px 3px;
 }
 
-/* Reader typography for Markdown, DOCX, and EPUB */
+/* Reader typography for Markdown, DOCX, and EPUB — Poppins all through */
 .reader-prose {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   line-height: 1.8;
   word-wrap: break-word;
 }
 
 .reader-prose h1 {
-  font-family: var(--font-display);
-  font-size: 1.9em;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  font-size: 1.75em;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
   margin-top: 1.2em;
   margin-bottom: 0.65em;
 }
 
 .reader-prose h2 {
-  font-family: var(--font-display);
-  font-size: 1.48em;
-  font-weight: 700;
-  line-height: 1.3;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  font-size: 1.38em;
+  font-weight: 600;
+  line-height: 1.35;
   margin-top: 1.3em;
   margin-bottom: 0.5em;
 }
 
 .reader-prose h3 {
-  font-size: 1.2em;
+  font-size: 1.15em;
   font-weight: 600;
   margin-top: 1.15em;
   margin-bottom: 0.45em;

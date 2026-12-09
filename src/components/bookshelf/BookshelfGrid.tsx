@@ -176,7 +176,7 @@ export const BookshelfGrid: React.FC<BookshelfGridProps> = ({
     return (
       <div className="max-w-6xl mx-auto px-2 sm:px-6 py-4">
         <div
-          className="rounded-xl overflow-hidden border-[6px] sm:border-[10px] shadow-2xl"
+          className="rounded-xl overflow-hidden bg-[#090808] border-[6px] sm:border-[10px] shadow-2xl"
           style={{ borderColor: 'var(--case-side)' }}
         >
           {rows.map((row, rowIdx) => (
@@ -194,8 +194,8 @@ export const BookshelfGrid: React.FC<BookshelfGridProps> = ({
               </div>
               {/* Realistic Wooden Plank */}
               <div className="wood-plank" />
-              {/* Subtle shelf row label strip */}
-              <div className="bg-black/35 px-4 py-1 flex items-center justify-between text-[10px] text-amber-200/45 border-b border-black/40">
+              {/* Deep dark shelf row label strip */}
+              <div className="bg-[#090808] px-4 py-1.5 flex items-center justify-between text-[10px] text-amber-200/50 border-b border-white/5">
                 <span>Shelf {rowIdx + 1}</span>
                 <span>{row.length} {row.length === 1 ? 'volume' : 'volumes'}</span>
               </div>
@@ -206,11 +206,11 @@ export const BookshelfGrid: React.FC<BookshelfGridProps> = ({
     );
   }
 
-  // Default: Classic Wooden Library Bookshelf (Front Covers + Crisp Title Plaques)
+  // Default: Classic Wooden Library Bookshelf (Front Covers + Crisp Title Plaques on Dark Shelf Bay)
   return (
     <div className="max-w-6xl mx-auto px-2 sm:px-6 py-4">
       <div
-        className="rounded-xl overflow-hidden border-[6px] sm:border-[10px] shadow-2xl"
+        className="rounded-xl overflow-hidden bg-[#090808] border-[6px] sm:border-[10px] shadow-2xl"
         style={{ borderColor: 'var(--case-side)' }}
       >
         {rows.map((row, rowIdx) => (
@@ -237,7 +237,7 @@ export const BookshelfGrid: React.FC<BookshelfGridProps> = ({
 
             {/* Library Nameplates strip right below the wooden edge */}
             <div
-              className="bg-black/45 px-3 sm:px-6 py-1.5 grid gap-3 sm:gap-5 border-b border-black/50"
+              className="bg-[#090808] px-3 sm:px-6 py-2 grid gap-3 sm:gap-5 border-b border-white/5"
               style={{
                 gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
               }}
