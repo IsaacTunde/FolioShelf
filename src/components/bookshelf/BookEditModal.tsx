@@ -8,12 +8,13 @@ import {
   Save,
   ImagePlus,
   RotateCcw,
+  Share2,
 } from 'lucide-react';
 import type { BookRecord, Shelf } from '../../types/library';
 import { formatBytes, formatLabel } from '../../lib/formatUtils';
 import { getBookFile } from '../../lib/storage';
 import { resizeImageFileToDataUrl } from '../../lib/profile';
-import { isNativeAndroid, openDeviceBookExternally } from '../../lib/nativeAndroid';
+import { isNativeAndroid, openDeviceBookExternally, shareBook } from '../../lib/nativeAndroid';
 
 interface BookEditModalProps {
   book: BookRecord;
@@ -37,8 +38,20 @@ export const BookEditModal: React.FC<BookEditModalProps> = ({
   const [coverDataUrl, setCoverDataUrl] = useState<string | undefined>(book.coverDataUrl);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [sharing, setSharing] = useState(false);
 
   const coverInputRef = useRef<HTMLInputElement>(null);
+
+  const handleShare = async () => {
+    setSharing(true);
+    try {
+      await shareBook(book);
+    } catch (err) {
+      console.error('Failed to share book:', err);
+    } finally {
+      setSharing(false);
+    }
+  };
 
   const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -254,8 +267,19 @@ export const BookEditModal: React.FC<BookEditModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2 pt-2">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={sharing}
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-700/80 hover:bg-emerald-600 text-xs font-semibold text-emerald-50 border border-emerald-400/25 transition disabled:opacity-50"
+                title="Share to WhatsApp, Gmail, or other apps"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                {sharing ? 'Sharing...' : 'Share'}
+              </button>
+
               <button
                 type="button"
                 onClick={handleDownload}

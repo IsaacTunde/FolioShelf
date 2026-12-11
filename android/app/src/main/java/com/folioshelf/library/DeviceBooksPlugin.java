@@ -1,6 +1,7 @@
 package com.folioshelf.library;
 
 import android.Manifest;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -32,6 +33,7 @@ import com.getcapacitor.annotation.PermissionCallback;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -348,5 +350,81 @@ public class DeviceBooksPlugin extends Plugin {
         } catch (Exception e) {
             call.reject("Could not open with external app: " + e.getMessage(), e);
         }
+    }
+
+    @PluginMethod
+    public void shareFile(PluginCall call) {
+        String path = call.getString("path");
+        String base64Data = call.getString("base64Data");
+        String fileName = call.getString("fileName", "document");
+        String title = call.getString("title", fileName);
+        String mimeType = call.getString("mimeType");
+
+        executor.execute(() -> {
+            try {
+                Context ctx = getContext();
+                File targetFile = null;
+
+                if (path != null && !path.isEmpty()) {
+                    File direct = new File(path);
+                    if (direct.exists() && direct.canRead()) {
+                        targetFile = direct;
+                    }
+                }
+
+                if (targetFile == null && base64Data != null && !base64Data.isEmpty()) {
+                    File cacheDir = new File(ctx.getCacheDir(), "shared_books");
+                    if (!cacheDir.exists()) {
+                        //noinspection ResultOfMethodCallIgnored
+                        cacheDir.mkdirs();
+                    }
+                    String safeName = fileName.replaceAll("[\\\\/:*?\"<>|]", "_");
+                    if (safeName.isEmpty()) safeName = "document";
+                    targetFile = new File(cacheDir, safeName);
+                    byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                    try (FileOutputStream fos = new FileOutputStream(targetFile)) {
+                        fos.write(bytes);
+                    }
+                }
+
+                if (targetFile == null || !targetFile.exists()) {
+                    call.reject("File not available to share");
+                    return;
+                }
+
+                String resolvedMime = mimeType;
+                if (resolvedMime == null || resolvedMime.isEmpty() || resolvedMime.equals("application/octet-stream")) {
+                    String ext = MimeTypeMap.getFileExtensionFromUrl(Uri.fromFile(targetFile).toString());
+                    if (ext != null && !ext.isEmpty()) {
+                        String guessed = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext.toLowerCase(Locale.ROOT));
+                        if (guessed != null && !guessed.isEmpty()) {
+                            resolvedMime = guessed;
+                        }
+                    }
+                }
+                if (resolvedMime == null || resolvedMime.isEmpty()) {
+                    resolvedMime = "*/*";
+                }
+
+                Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", targetFile);
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType(resolvedMime);
+                shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+                shareIntent.putExtra(Intent.EXTRA_SUBJECT, title);
+                shareIntent.putExtra(Intent.EXTRA_TEXT, title);
+                shareIntent.setClipData(ClipData.newRawUri(title, uri));
+                shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                Intent chooser = Intent.createChooser(shareIntent, "Share \"" + title + "\" via");
+                chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                ctx.startActivity(chooser);
+
+                JSObject ret = new JSObject();
+                ret.put("shared", true);
+                call.resolve(ret);
+            } catch (Exception e) {
+                call.reject("Could not share document: " + e.getMessage(), e);
+            }
+        });
     }
 }

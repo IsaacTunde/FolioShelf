@@ -886,9 +886,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Scanning / Import Progress Pill */}
-      {(importProgress || scanningDevice) && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#2a1b12] border border-amber-400/35 text-amber-50 px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-3 text-xs">
+      {/* Scanning / Import Progress Pill (hidden when reader is open so it never covers Prev/Next buttons) */}
+      {!activeBook && (importProgress || scanningDevice) && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 pointer-events-none bg-[#2a1b12] border border-amber-400/35 text-amber-50 px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-3 text-xs">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping" />
           <span className="max-w-[260px] truncate">
             {importProgress
@@ -898,9 +898,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Toast Message */}
-      {toast && !importProgress && !scanningDevice && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#2a1b12] border border-amber-300/30 text-amber-100 px-4 py-2.5 rounded-full shadow-2xl text-xs font-medium">
+      {/* Toast Message (hidden when reader is open so it never covers Prev/Next buttons) */}
+      {!activeBook && toast && !importProgress && !scanningDevice && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 pointer-events-none bg-[#2a1b12] border border-amber-300/30 text-amber-100 px-4 py-2.5 rounded-full shadow-2xl text-xs font-medium">
           {toast}
         </div>
       )}

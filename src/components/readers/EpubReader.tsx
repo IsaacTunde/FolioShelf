@@ -7,10 +7,12 @@ import {
   List,
   Minus,
   Plus,
+  Share2,
   X,
 } from 'lucide-react';
 import type { Bookmark, BookRecord, ReaderTheme } from '../../types/library';
 import { parseEpubForReader, type ParsedEpub } from '../../lib/epubParser';
+import { shareBook } from '../../lib/nativeAndroid';
 import { BookmarksDrawer } from './BookmarksDrawer';
 
 interface EpubReaderProps {
@@ -273,6 +275,17 @@ export const EpubReader: React.FC<EpubReaderProps> = ({
             {theme}
           </button>
 
+          {/* Share */}
+          <button
+            type="button"
+            onClick={() => shareBook(book, blob).catch(console.error)}
+            title="Share EPUB to WhatsApp, Gmail, or other apps"
+            aria-label="Share EPUB"
+            className="p-2 rounded-lg hover:bg-black/10"
+          >
+            <Share2 className="w-4 h-4" />
+          </button>
+
           {/* Bookmarks */}
           <button
             type="button"
@@ -318,7 +331,7 @@ export const EpubReader: React.FC<EpubReaderProps> = ({
 
       {/* Bottom Chapter Navigation */}
       <footer
-        className={`shrink-0 flex items-center justify-between gap-3 px-3 sm:px-5 py-2.5 border-t ${styles.bar}`}
+        className={`shrink-0 flex items-center justify-between gap-3 px-3 sm:px-5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] border-t ${styles.bar}`}
       >
         <button
           type="button"

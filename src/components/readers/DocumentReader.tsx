@@ -6,13 +6,14 @@ import {
   FileText,
   Minus,
   Plus,
+  Share2,
 } from 'lucide-react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import mammoth from 'mammoth';
 import type { Bookmark, BookRecord, ReaderTheme } from '../../types/library';
 import { formatBytes, formatLabel } from '../../lib/formatUtils';
-import { isNativeAndroid, openDeviceBookExternally } from '../../lib/nativeAndroid';
+import { isNativeAndroid, openDeviceBookExternally, shareBook } from '../../lib/nativeAndroid';
 import { BookmarksDrawer } from './BookmarksDrawer';
 
 interface DocumentReaderProps {
@@ -296,6 +297,16 @@ export const DocumentReader: React.FC<DocumentReaderProps> = ({
               </button>
             </>
           )}
+
+          <button
+            type="button"
+            onClick={() => shareBook(book, blob).catch(console.error)}
+            title="Share document to WhatsApp, Gmail, or other apps"
+            aria-label="Share document"
+            className="p-2 rounded-lg hover:bg-black/10"
+          >
+            <Share2 className="w-4 h-4" />
+          </button>
         </div>
       </header>
 
@@ -379,7 +390,7 @@ export const DocumentReader: React.FC<DocumentReaderProps> = ({
 
       {/* Bottom Reading Progress Bar */}
       {!unsupported && (
-        <footer className={`shrink-0 px-4 py-2 border-t ${styles.bar}`}>
+        <footer className={`shrink-0 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t ${styles.bar}`}>
           <div className="max-w-2xl mx-auto flex items-center gap-3">
             <div className="flex-1 h-1.5 rounded-full bg-black/15 overflow-hidden">
               <div

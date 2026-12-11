@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Bookmark, Heart, MoreVertical, BookOpen } from 'lucide-react';
+import { Bookmark, Heart, MoreVertical, BookOpen, Share2 } from 'lucide-react';
 import type { BookRecord, Shelf, ViewMode } from '../../types/library';
 import { BookCard, BookTitlePlaque } from './BookCard';
 import { BookSpine } from './BookSpine';
 import { formatBadgeColors, formatBytes, formatLabel } from '../../lib/formatUtils';
+import { shareBook } from '../../lib/nativeAndroid';
 
 interface BookshelfGridProps {
   books: BookRecord[];
@@ -149,6 +150,18 @@ export const BookshelfGrid: React.FC<BookshelfGridProps> = ({
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   Read
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    shareBook(book).catch(console.error);
+                  }}
+                  aria-label={`Share ${book.title}`}
+                  title="Share to WhatsApp, Gmail, or other apps"
+                  className="p-2 rounded-lg text-amber-200/75 hover:text-amber-100 hover:bg-white/10 transition"
+                >
+                  <Share2 className="w-4 h-4" />
                 </button>
                 <button
                   type="button"

@@ -18,10 +18,11 @@
   - **Standing Spines View:** Books standing side-by-side spine-out with vertical titles along every spine.
   - **Catalog List View:** Compact searchable catalog with progress bars and bookmark badges.
   - **4 Wood Finishes:** Walnut, Warm Oak, Mahogany, and Ebony.
-- **Built-in Offline Readers with Progress & Bookmarks**
-  - **PDF Reader:** Page navigation, zoom, page scrubber, Night Reading filter, and page bookmarks.
+- **Built-in Offline Readers with Progress, Bookmarks & Direct Share**
+  - **PDF Reader:** Two-finger / thumb **pinch-to-zoom** (and double-tap zoom), switchable **Flip** (swipe or tap pages) and **Scroll** (continuous vertical scrolling) modes, page scrubber, Night Reading filter, and page bookmarks.
   - **EPUB Reader:** Table of Contents drawer, chapters, Paper / Sepia / Night themes, font controls, and bookmarks.
   - **DOCX, Markdown & TXT Reader:** Renders Word `.docx`, `.md`, and `.txt` directly inside the app with saved scroll progress and bookmarks.
+  - **Direct Share:** Share any PDF or document directly from the reader or shelf to **WhatsApp, Gmail, Telegram**, and other apps on your phone.
 
 ## Install on Android
 
